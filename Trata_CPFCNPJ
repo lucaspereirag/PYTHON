@@ -1,0 +1,11 @@
+import pandas as pd
+df = pd.read_excel('CPFCNPJ.xlsx')
+df['CPF_CNPJ'] = df['CPF_CNPJ'].astype(str)
+
+df['CPF_CNPJ'] = df['CPF_CNPJ'].str.lstrip()
+df['CPF_CNPJ'] = df['CPF_CNPJ'].str.replace(r'.', '', regex=False)
+df['CPF_CNPJ'] = df['CPF_CNPJ'].str.replace(r'-', '', regex=False)
+df['CPF_CNPJ'] = df['CPF_CNPJ'].str.replace(r'/', '', regex=False)
+
+df['CPF_CNPJ'] = df['CPF_CNPJ'].astype(str).apply(lambda x: x.zfill(11) if len(x.strip()) <= 11 else x.zfill(14)
+)
